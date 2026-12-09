@@ -254,6 +254,61 @@ body.kronen .kicker{color:var(--kgold2)}
 body.kronen .err{color:var(--kred)}
 body.kronen .rtag{background:var(--kblue)}
 .themeLink{background:none;border:0;color:inherit;text-decoration:underline;padding:0;font-size:13px}
+
+.who{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.soloBtn{border:1px solid var(--brass);background:transparent;color:inherit;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
+.divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:4px 0}
+.divider .dline{flex:1;height:4px;border-radius:2px;background:#c8333a;box-shadow:0 0 0 1px rgba(200,51,58,.25)}
+.divider .dl{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#c8333a;font-weight:600;white-space:nowrap}
+.splitAdd{border-color:rgba(200,51,58,.55)!important;color:#c8333a!important}
+.solo{display:flex;justify-content:center;padding:6px 0 10px}
+.deckel.big{width:100%;max-width:560px;min-height:62vh;padding:30px 30px 26px;border-radius:40px;cursor:default}
+.deckel.big:hover{transform:none}
+.deckel.big::before{inset:12px;border-radius:30px}
+.deckel.big .brand{font-size:13px}
+.deckel.big .name{font-size:44px;margin:4px 0 6px}
+.deckel.big .ln{font-size:32px;gap:14px}
+.deckel.big .ln .lbl{min-width:120px}
+.deckel.big .ln .cnt{display:inline;font-size:26px}
+.deckel.big .lines{gap:10px;margin-top:10px}
+.deckel.big .empty{font-size:30px}
+.deckel.big .sum b{font-size:46px}
+.deckel.big .sum small{font-size:14px}
+.deckel.big .stamp{top:90px;right:22px;font-size:22px}
+.sideTag{align-self:center;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c8333a;border:1.5px solid #c8333a;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.ghostbtn{background:transparent!important;border:1.5px solid var(--brass)!important;color:var(--brass)!important;box-shadow:none!important}
+body.kronen .soloBtn{border-color:var(--kblue);color:var(--kblue)}
+body.kronen .ghostbtn{border-color:var(--kgold)!important;color:var(--kgold)!important}
+@media (max-width:560px){.deckel.big .ln{font-size:27px}.deckel.big .name{font-size:36px}.deckel.big{padding:24px 20px 20px}}
+
+.welcome{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0 6px}
+.welcomeCard{min-height:auto!important;gap:10px}
+.wform{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.wlabel{font-family:Caveat,cursive;font-size:28px;font-weight:700;color:var(--ink);text-align:center}
+.welcomeCard .field{background:#fff;color:#1b2440;font-size:18px;text-align:center}
+.welcomeCard .btn{font-size:17px;padding:13px}
+.welcomeCard .hint{color:#5d6d8f}
+.pickToggle{background:none;border:0;color:inherit;font-weight:600;font-size:15px;text-decoration:underline;padding:8px}
+.pickList{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;width:100%;max-width:560px}
+.pickBtn{border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;border-radius:12px;padding:12px;font-weight:600;font-size:15px;min-height:46px}
+body.kronen .pickBtn{background:#fff;border-color:rgba(11,60,145,.25);color:var(--kblue)}
+.adminbar{margin-top:0}
+.qsel{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.qb{flex:1;min-width:90px;border:1.5px solid var(--brass);background:transparent;color:inherit;border-radius:10px;padding:10px 8px;font-weight:700;font-size:15px}
+.qb small{font-weight:500;opacity:.75}
+.qb.on{background:var(--brass);color:#2b1f15}
+.qb:disabled{opacity:.4}
+body.kronen .qb{border-color:var(--kblue);color:var(--kblue)}
+body.kronen .qb.on{background:var(--kblue);color:#fff}
+.dwrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sidesw{display:flex;gap:4px}
+.sidesw button{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 4px;font-size:12px;font-weight:600}
+.sidesw button.on{background:#c8333a;border-color:#c8333a;color:#fff}
+.ghead{grid-column:1/-1;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.splitList{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
+.splitRow{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:10px 12px;font-size:15px;text-align:left}
+.splitRow .cut{color:#c8333a;font-size:13px;font-weight:600;white-space:nowrap}
+.dlg{max-height:90vh;overflow:auto}
 @media (max-width:560px){
   .cfg{grid-template-columns:44px 1fr 78px;}
   .cfg .ord{grid-column:1/-1;justify-content:flex-end}
@@ -274,10 +329,12 @@ body.kronen .rtag{background:var(--kblue)}
 <script>
 const PASSWORD = "Dortmunder Kegelbruder";
 const S = { players:[], entries:[], items:[], selected:null, loaded:{p:false,e:false,c:false}, readonly:false, local:false,
-            draft:null, dirty:false, adding:false, authed:false };
+            draft:null, dirty:false, adding:false, authed:false, solo:null, asel:new Set(), picking:false };
 let db = null;
 try { S.authed = sessionStorage.getItem("kd_auth")==="1"; } catch(e){}
 S.theme="kronen"; try{ S.theme=localStorage.getItem("kd_theme")||"kronen"; }catch(e){}
+try{ S.solo=localStorage.getItem("kd_solo")||null; }catch(e){}
+function setSolo(id){ S.solo=id; try{ id?localStorage.setItem("kd_solo",id):localStorage.removeItem("kd_solo"); }catch(e){} }
 
 const fmt = n => (Math.round((n||0)*100)/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -311,7 +368,7 @@ const grand = () => S.entries.reduce((a,e)=>a+(+e.price||0),0);
 const paidSum = () => S.players.reduce((a,p)=>a+Math.min(+p.paid||0,totalsFor(p.id).sum),0);
 
 /* ---------- Tally marks (Strichliste) ---------- */
-function tally(n, seed){
+function tally(n, seed, k=1){
   let r = seed*9301+49297; const rnd=()=>{ r=(r*9301+49297)%233280; return r/233280-.5; };
   const H=20, parts=[]; let x=2;
   const line=(x1,y1,x2,y2)=>parts.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#24306c" stroke-width="2.1" stroke-linecap="round"/>`);
@@ -322,7 +379,7 @@ function tally(n, seed){
     else { line(x-3+rnd(),H-3+rnd(),x+20+rnd(),4+rnd()); x+=28; }
   }
   const rest = shown%5; const w = x + (rest? rest*5.5+4 : 0);
-  return `<svg width="${Math.max(w,4)}" height="${H+2}" viewBox="0 0 ${Math.max(w,4)} ${H+2}">${parts.join("")}</svg>`;
+  return `<svg width="${Math.max(w,4)*k}" height="${(H+2)*k}" viewBox="0 0 ${Math.max(w,4)} ${H+2}">${parts.join("")}</svg>`;
 }
 function hash(s){ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return Math.abs(h)%1000; }
 
@@ -330,8 +387,8 @@ function hash(s){ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return 
 const store = {
   async addPlayer(name){
     const doc = {name, created:Date.now(), paid:0};
-    if(db) await db.collection("players").add(doc);
-    else { S.players.push({id:uid(),...doc}); saveLocal(); }
+    if(db){ const r = await db.collection("players").add(doc); return r.id; }
+    const id=uid(); S.players.push({id,...doc}); saveLocal(); return id;
   },
   async addEntry(p, it){
     const doc = {pid:p.id, item:it.name, icon:it.icon||"", price:+it.price, ts:Date.now()};
@@ -363,6 +420,10 @@ const store = {
   async setItems(items){
     if(db) await db.doc("config/buttons").set({items});
     else { S.items=items; saveLocal(); }
+  },
+  async setSides(list){ /* [{pid, side}] */
+    if(db) await inChunks(list, x=>db.doc("players/"+x.pid).update({side:x.side}));
+    else { list.forEach(x=>{ const p=S.players.find(p=>p.id===x.pid); if(p) p.side=x.side; }); saveLocal(); }
   },
   async reset(alsoNames){
     const ids = S.entries.map(e=>e.id);
@@ -408,71 +469,114 @@ function render(){
   if(keepId){ const el=document.getElementById(keepId); if(el){ el.focus(); if(keepVal!=null && el.value!==undefined){ el.value=keepVal; try{el.setSelectionRange(keepSel,keepSel);}catch(e){} } } }
 }
 
-function roundCalc(){
-  const R=S.round; if(!R) return null;
-  const N=S.players.length, l=R.sel.size, w=N-l;
-  const lines=S.items.filter(it=>R.cart[it.id]).map(it=>({it,n:R.cart[it.id]}));
-  const cartPrice=lines.reduce((a,x)=>a+x.n*(+x.it.price||0),0);
-  const total = R.mode==="split" ? w*cartPrice : l*cartPrice;
-  return {N,l,w,lines,cartPrice,total,per: l? total/l : 0};
-}
-const nextRoundNo = () => new Set(S.entries.filter(e=>e.rid).map(e=>e.rid)).size+1;
-
-function frontHTML(){
-  const R = S.round;
-  const sel = S.players.find(p=>p.id===S.selected);
-  const loading = !S.local && !(S.loaded.p && S.loaded.e && S.loaded.c);
-  const items = S.items.map(it=>{ const c=R?(R.cart[it.id]||0):0;
-    return `<button class="item ${c?"has":""}" data-act="book" data-id="${esc(it.id)}">${c?`<span class="badge">${c}×</span>`:""}<span class="ic">${esc(it.icon||"🍺")}</span><span class="nm">${esc(it.name)}</span><span class="pr">${fmt(it.price)}</span></button>`;}).join("")
-              || `<span class="sub">Noch keine Getränke-Buttons – im Backend anlegen.</span>`;
-  const cards = S.players.map(p=>{
-    const t = totalsFor(p.id), paid=+p.paid||0, open=Math.max(0,t.sum-paid);
-    const lines = t.groups.map(gr=>`<div class="ln"><span class="lbl">${esc(gr.item)}</span>${tally(gr.n,hash(p.id+gr.item))}<span class="cnt">${gr.n}×</span></div>`).join("")
-                || `<div class="empty">noch nix getrunken</div>`;
-    const stamp = (t.sum>0 && open<0.005) ? `<div class="stamp">BEZAHLT</div>` : "";
-    const openTxt = (paid>0 && open>=0.005) ? `<div class="open">noch offen: ${fmt(open)}</div>` : "";
-    const on = R ? R.sel.has(p.id) : p.id===S.selected;
-    return `<button class="deckel ${on?"sel":""} ${R?"rmode":""}" data-act="select" data-id="${esc(p.id)}" id="d_${esc(p.id)}">
-      <span class="flag">${R?"zahlt Runde":"ausgewählt"}</span>${stamp}
+const sideOf = p => (p.side===1||p.side===2) ? p.side : 0;
+const byCreated = (a,b)=>(a.created||0)-(b.created||0);
+function deckelHTML(p, opts={}){
+  const k=opts.big?1.6:1;
+  const t = totalsFor(p.id), paid=+p.paid||0, open=Math.max(0,t.sum-paid);
+  const lines = t.groups.map(gr=>`<div class="ln"><span class="lbl">${esc(gr.item)}</span>${tally(gr.n,hash(p.id+gr.item),k)}<span class="cnt">${gr.n}×</span></div>`).join("")
+              || `<div class="empty">noch nix getrunken</div>`;
+  const stamp = (t.sum>0 && open<0.005) ? `<div class="stamp">BEZAHLT</div>` : "";
+  const openTxt = (paid>0 && open>=0.005) ? `<div class="open">noch offen: ${fmt(open)}</div>` : "";
+  const side = sideOf(p);
+  const inner = `${stamp}
       <div class="brand">★ Kegeldeckel ★</div>
       <div class="name">${esc(p.name)}</div>
+      ${opts.big&&side?`<div class="sideTag">Tischseite ${side}</div>`:""}
       <div class="lines">${lines}</div>
-      <div class="sum"><small>Summe</small><b>${fmt(t.sum)}</b></div>${openTxt}
+      <div class="sum"><small>Summe</small><b>${fmt(t.sum)}</b></div>${openTxt}`;
+  if(opts.big) return `<div class="deckel big" id="d_${esc(p.id)}">${inner}</div>`;
+  return `<button class="deckel rmode ${opts.sel?"sel":""}" data-act="aselect" data-id="${esc(p.id)}" id="d_${esc(p.id)}">
+      <span class="flag">zahlt</span>${inner}
     </button>`;
-  }).join("");
-  const add = S.adding
-    ? `<div class="add"><form id="addForm"><input class="field" id="newName" maxlength="30" placeholder="Name eintragen" autocomplete="off"><button class="btn" type="submit">Eintragen</button><button class="btn ghost" type="button" data-act="cancelAdd">Abbrechen</button><div class="hint" style="text-align:center">Namen kann nur das Backend wieder löschen.</div></form></div>`
-    : `<button class="add" data-act="openAdd"><span class="plus">+</span><span>Kegelbruder eintragen</span></button>`;
+}
+const crownSVG = () => S.theme==="kronen"?'<svg class="crown" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 20 L4 7 L10 13 L15 3 L20 13 L26 7 L28 20 Z" fill="#e2b33c" stroke="#fff3c4" stroke-width="1"/><rect x="2" y="20" width="26" height="3" rx="1" fill="#e2b33c"/></svg>':"";
+const headHTML = () => `<header class="apphead"><h1>${crownSVG()}<span style="color:inherit">Deckel<span>-App</span></span></h1></header>`;
+const footHTML = (extra="") => `<footer>🎳 Gut Holz! ${extra} · <a href="#backend">Backend</a> · <button class="themeLink" data-act="theme">${S.theme==="kronen"?"Dunkles Design":"Blau-Gold-Design"}</button></footer>`;
+const itemsHTML = () => S.items.map(it=>`<button class="item" data-act="book" data-id="${esc(it.id)}"><span class="ic">${esc(it.icon||"🍺")}</span><span class="nm">${esc(it.name)}</span><span class="pr">${fmt(it.price)}</span></button>`).join("")
+    || `<span class="sub">Noch keine Getränke-Buttons – im Backend anlegen.</span>`;
+const nextRoundNo = () => new Set(S.entries.filter(e=>e.rid).map(e=>e.rid)).size+1;
+const isLoading = () => !S.local && !(S.loaded.p && S.loaded.e && S.loaded.c);
 
-  let barHead, extra="", foot="";
-  if(R){
-    const c=roundCalc();
-    barHead = `<div class="who"><b>🎳 Runde ${nextRoundNo()}</b> · Verlierer-Deckel antippen, Getränke sammeln</div>`;
-    extra = `<div class="cart">${c.lines.length?`<span>Runde: ${c.lines.map(x=>`${x.n}× ${esc(x.it.name)}`).join(" · ")} = <b>${fmt(c.cartPrice)}</b> pro Deckel</span><button class="link" data-act="rClear">leeren</button>`:`<span class="muted">Getränke oben antippen – mehrfach tippen = mehrere</span>`}</div>`;
-    const calc = !c.lines.length||!c.l ? `Verlierer antippen und Getränke wählen`
-      : R.mode==="split"
-        ? (c.w ? `${c.w} Sieger × ${fmt(c.cartPrice)} = ${fmt(c.total)} → <b>${fmt(c.per)}</b> je Verlierer` : `Keine Sieger übrig – nicht alle auswählen`)
-        : `${c.l} Deckel × ${fmt(c.cartPrice)} = <b>${fmt(c.total)}</b>`;
-    const ok = c.lines.length && c.l && !(R.mode==="split" && !c.w);
-    foot = `<div class="rfoot"><div class="rin">
-      <div class="rcount"><div><b class="lose">${c.l}</b><small>Verlierer</small></div><div><b class="win">${c.w}</b><small>Sieger</small></div><div><b>${c.N}</b><small>Spieler</small></div>
-</div>
-      <div class="calc">${calc}</div>
-      <div class="racts"><button class="btn ghost" data-act="roundCancel">Abbrechen</button><button class="btn" data-act="roundFinish" ${ok?"":"disabled"}>Runde beenden &amp; buchen</button></div>
-    </div></div>`;
-  } else {
-    barHead = `<div class="who">${sel?`Bucht auf: <b>${esc(sel.name)}</b> – jeder Tipp = ein Strich`:"Erst einen Namen antippen ↓"}</div>`;
-  }
-  return `
-  <header class="apphead"><h1>${S.theme==="kronen"?'<svg class="crown" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 20 L4 7 L10 13 L15 3 L20 13 L26 7 L28 20 Z" fill="#e2b33c" stroke="#fff3c4" stroke-width="1"/><rect x="2" y="20" width="26" height="3" rx="1" fill="#e2b33c"/></svg>':""}<span style="color:inherit">Deckel<span>-App</span></span></h1>${R?"":`<button class="rbtn" data-act="roundStart">🎳 Runde</button>`}</header>
+function dividerHTML(){
+  return `<div class="divider" role="separator"><span class="dl">▲ Tischseite 1</span><span class="dline"></span><span class="dl">Tischseite 2 ▼</span></div>`;
+}
+
+/* Vorne: nur der eigene Deckel */
+function soloHTML(p){
+  return `${headHTML()}
   <div class="banner" id="banner"></div>
   <div class="bar">
-    ${barHead}
-    <div class="items ${(sel||R)?"":"off"}">${items}</div>
-    ${extra}
+    <div class="who"><span>Dein Deckel: <b>${esc(p.name)}</b> – jeder Tipp = ein Strich</span></div>
+    <div class="items">${itemsHTML()}</div>
   </div>
-  ${loading?`<div class="sub" style="text-align:center;margin:30px 0">Deckel werden geholt …</div>`:`<div class="grid">${cards}${R?"":add}</div>`}
-  <footer>🎳 Gut Holz! · <a href="#backend">Backend</a> · <button class="themeLink" data-act="theme">${S.theme==="kronen"?"Dunkles Design":"Blau-Gold-Design"}</button></footer>${foot}`;
+  <div class="solo">${deckelHTML(p,{big:true})}</div>
+  ${footHTML(`· <button class="themeLink" data-act="soloExit">Nicht dein Deckel?</button>`)}`;
+}
+
+/* Vorne: Deckel anlegen oder wiederfinden */
+function welcomeHTML(){
+  const names = [...S.players].sort((a,b)=>a.name.localeCompare(b.name,"de"));
+  const list = names.map(p=>`<button class="pickBtn" data-act="pick" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join("")
+             || `<div class="hint" style="text-align:center">Es gibt noch keine Deckel.</div>`;
+  return `${headHTML()}
+  <div class="banner" id="banner"></div>
+  ${isLoading()?`<div class="sub" style="text-align:center;margin:40px 0">Deckel werden geholt …</div>`:`
+  <div class="welcome">
+    <div class="deckel big welcomeCard">
+      <div class="brand">★ Kegeldeckel ★</div>
+      <div class="name">Dein Deckel</div>
+      <form id="createForm" class="wform">
+        <label for="newName" class="wlabel">Wie heißt du?</label>
+        <input class="field" id="newName" maxlength="30" placeholder="Dein Name" autocomplete="off">
+        <button class="btn" type="submit">Deckel anlegen</button>
+      </form>
+      <div class="hint" style="text-align:center">Dein Handy merkt sich deinen Deckel.</div>
+    </div>
+    <button class="pickToggle" data-act="pickList">${S.picking?"▲":"▼"} Ich habe schon einen Deckel</button>
+    ${S.picking?`<div class="pickList">${list}</div>`:""}
+  </div>`}
+  ${footHTML()}`;
+}
+
+function frontHTML(){
+  if(S.solo){
+    const sp = S.players.find(p=>p.id===S.solo);
+    if(sp) return soloHTML(sp);
+    if(!isLoading()) setSolo(null);
+  }
+  return welcomeHTML();
+}
+
+/* Backend: Abrechnung über alle Deckel */
+function billingHTML(){
+  const ids = new Set([...S.asel].filter(id=>S.players.some(p=>p.id===id))); S.asel = ids;
+  const g = {1:[],2:[],0:[]}; [...S.players].sort(byCreated).forEach(p=>g[sideOf(p)].push(p));
+  const card = p => { const s=sideOf(p); return `<div class="dwrap">${deckelHTML(p,{sel:ids.has(p.id)})}
+      <div class="sidesw"><button class="${s===1?"on":""}" data-act="side" data-id="${esc(p.id)}" data-s="1">Seite 1</button><button class="${s===2?"on":""}" data-act="side" data-id="${esc(p.id)}" data-s="2">Seite 2</button></div></div>`; };
+  const hasSides = g[1].length || g[2].length;
+  let grid = "";
+  if(hasSides){ grid += g[1].map(card).join("") + dividerHTML() + g[2].map(card).join(""); }
+  if(g[0].length){ grid += (hasSides?`<div class="ghead">Noch ohne Tischseite</div>`:"") + g[0].map(card).join(""); }
+  const n = ids.size, c1=g[1].length, c2=g[2].length;
+  const allIn = arr => arr.length && arr.every(p=>ids.has(p.id)) && n===arr.length;
+  return `
+  <div class="bar adminbar">
+    <div class="who"><span><b>${n}</b> ${n===1?"Deckel":"Deckel"} ausgewählt – Getränk tippen = je ein Strich</span></div>
+    <div class="qsel">
+      <button class="qb ${allIn(g[1])?"on":""}" data-act="aside" data-s="1" ${c1?"":"disabled"}>Seite 1 <small>(${c1})</small></button>
+      <button class="qb ${allIn(g[2])?"on":""}" data-act="aside" data-s="2" ${c2?"":"disabled"}>Seite 2 <small>(${c2})</small></button>
+      <button class="qb" data-act="anone" ${n?"":"disabled"}>Keine</button>
+    </div>
+    <div class="items ${n?"":"off"}">${itemsHTML()}</div>
+  </div>
+  <div class="panel"><h2>Alle Deckel <small>${S.players.length} angelegt · antippen = auswählen</small></h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn ghost sm" data-act="splitAsk" ${S.players.length>1?"":"disabled"}>✂ Trennlinie setzen</button>
+      ${hasSides?`<button class="btn ghost sm" data-act="sidesClear">Tischseiten zurücksetzen</button>`:""}
+    </div>
+    ${S.players.length?`<div class="grid">${grid}</div>`:`<div class="hint">Noch keine Deckel – die entstehen, wenn jemand den QR-Code scannt.</div>`}
+  </div>`;
 }
 
 function gateHTML(){
@@ -480,7 +584,7 @@ function gateHTML(){
     <div class="kicker">Nur für den Wirt</div><h1>Back<span>end</span></h1>
     <div class="sub">Hier werden Striche korrigiert, Buttons gepflegt und der Abend auf Null gesetzt.</div>
     <form id="gateForm"><input class="field" id="pw" type="password" placeholder="Passwort" autocomplete="off"><div class="err" id="pwErr"></div>
-    <button class="btn" type="submit">Öffnen</button><a class="btn ghost" href="#" style="text-decoration:none">Zurück zur Übersicht</a></form></div>`;
+    <button class="btn" type="submit">Öffnen</button><button class="btn ghost" type="button" data-act="goFront">Zurück zu meinem Deckel</button></form></div>`;
 }
 
 function adminHTML(){
@@ -517,13 +621,15 @@ function adminHTML(){
   }).join("") || `<div class="hint">Noch keine Runden gebucht.</div>`;
   return `
   <div class="adminTop"><div><div class="kicker">Weihnachtskegeln</div><h1>Back<span style="color:var(--brass)">end</span></h1></div>
-    <div style="display:flex;gap:8px"><a class="btn ghost" href="#" style="text-decoration:none">← Übersicht</a><button class="btn ghost" data-act="logout">Sperren</button></div></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" data-act="goFront">← Mein Deckel</button><button class="btn ghost" data-act="logout">Sperren</button></div></div>
   <div class="banner" id="banner"></div>
   <div class="stats" style="justify-content:flex-start;margin:0 0 18px">
     <div class="stat"><small>Gesamt</small><b>${fmt(grand())}</b></div>
     <div class="stat"><small>Bezahlt</small><b>${fmt(paidSum())}</b></div>
     <div class="stat"><small>Offen</small><b>${fmt(Math.max(0,grand()-paidSum()))}</b></div>
   </div>
+
+  ${billingHTML()}
 
   <div class="panel"><h2>Deckel korrigieren <small>${fmt(grand())} gesamt · ${S.entries.length} Striche</small></h2><div class="pgrid">${people}</div></div>
 
@@ -542,7 +648,7 @@ function adminHTML(){
   </div>
 
   <div class="panel" style="border-color:rgba(184,53,45,.5)"><h2>Alles auf Null</h2>
-    <div class="hint" style="margin:0 0 12px">Löscht alle Striche und Zahlungen. Auf Wunsch auch alle Namen.</div>
+    <div class="hint" style="margin:0 0 12px">Löscht alle Striche und Zahlungen. Auf Wunsch auch alle Namen – dann legt jeder seinen Deckel neu an.</div>
     <button class="btn red" data-act="resetAsk">Alles auf Null setzen …</button></div>`;
 }
 
@@ -551,53 +657,54 @@ document.addEventListener("click", async e=>{
   const b = e.target.closest("[data-act]"); if(!b) return;
   const act=b.dataset.act, id=b.dataset.id, i=+b.dataset.i;
   if(act==="theme"){ S.theme=S.theme==="kronen"?"dark":"kronen"; try{localStorage.setItem("kd_theme",S.theme);}catch(e){} render(); return; }
-  if(act==="select"){
-    if(S.round){ S.round.sel.has(id)?S.round.sel.delete(id):S.round.sel.add(id); }
-    else S.selected = S.selected===id?null:id;
-    render();
+  if(act==="aselect"){ S.asel.has(id)?S.asel.delete(id):S.asel.add(id); render(); }
+  else if(act==="aside"){ const s=+b.dataset.s; S.asel=new Set(S.players.filter(p=>sideOf(p)===s).map(p=>p.id)); render(); }
+  else if(act==="anone"){ S.asel=new Set(); render(); }
+  else if(act==="side"){ const p=S.players.find(p=>p.id===id); if(!p) return; const s=+b.dataset.s; await safe(()=>store.setSides([{pid:id, side: sideOf(p)===s?null:s}])); }
+  else if(act==="sidesClear"){ await safe(()=>store.setSides(S.players.filter(p=>sideOf(p)).map(p=>({pid:p.id,side:null}))),"Tischseiten zurückgesetzt"); }
+  else if(act==="splitAsk"){
+    const list=[...S.players].sort(byCreated);
+    modal(`<h3>✂ Trennlinie setzen</h3><p>Nach welchem Deckel soll die rote Linie kommen? Alle davor = <b>Seite 1</b>, alle danach = <b>Seite 2</b> (in der Reihenfolge, in der die Deckel angelegt wurden). Danach kannst du jeden einzeln umschieben.</p>
+      <div class="splitList">${list.slice(0,-1).map((p,i)=>`<button class="splitRow" data-act="splitAt" data-i="${i}"><span>${i+1}. ${esc(p.name)}</span><span class="cut">Linie danach ✂</span></button>`).join("")}</div>
+      <div class="row"><button class="btn ghost" data-act="close">Abbrechen</button></div>`);
   }
-  else if(act==="book" && S.round){ S.round.cart[id]=(S.round.cart[id]||0)+1; render(); }
-  else if(act==="roundStart"){ S.round={sel:new Set(), cart:{}, mode:"each"}; S.adding=false; render(); window.scrollTo({top:0,behavior:"smooth"}); }
-  else if(act==="roundCancel"){ S.round=null; render(); }
-  else if(act==="rMode"){ S.round.mode=b.dataset.m; render(); }
-  else if(act==="rClear"){ S.round.cart={}; render(); }
-  else if(act==="rAll"){ S.players.forEach(p=>S.round.sel.add(p.id)); render(); }
-  else if(act==="rNone"){ S.round.sel.clear(); render(); }
-  else if(act==="roundFinish"){
-    const R=S.round, c=roundCalc(); if(!c||!c.lines.length||!c.l) return;
-    const rid=uid(), rno=nextRoundNo(), ts=Date.now(), docs=[];
-    for(const pid of R.sel){ if(!S.players.some(p=>p.id===pid)) continue;
-      for(const {it,n} of c.lines){
-        if(R.mode==="split"){
-          const share=Math.round(c.w*n*(+it.price||0)/c.l*100)/100;
-          docs.push({pid,item:it.name+" (Runde)",icon:it.icon||"",price:share,ts,rid,rno,mode:"split"});
-        } else for(let k=0;k<n;k++) docs.push({pid,item:it.name,icon:it.icon||"",price:+it.price,ts,rid,rno,mode:"each"});
-      }
-    }
-    const ok = await safe(()=>store.addEntries(docs), `🎳 Runde ${rno} gebucht · ${c.l} Deckel · ${fmt(c.total)}`);
-    if(ok){ S.round=null; render(); }
-  }
+  else if(act==="splitAt"){ closeModal(); const list=[...S.players].sort(byCreated);
+    await safe(()=>store.setSides(list.map((p,k)=>({pid:p.id, side: k<=i?1:2}))),"Trennlinie gesetzt ✂"); }
   else if(act==="delRound"){
     const es=S.entries.filter(e=>e.rid===id); if(!es.length) return;
     modal(`<h3>Runde ${esc(es[0].rno)} stornieren?</h3><p>Alle ${es.length} Striche dieser Runde (${fmt(es.reduce((a,e)=>a+(+e.price||0),0))}) werden von den Deckeln genommen.</p><div class="row"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn red" data-act="delRoundGo" data-id="${esc(id)}">Stornieren</button></div>`);
   }
   else if(act==="delRoundGo"){ closeModal(); await safe(()=>store.delRound(id),"Runde storniert"); }
-  else if(act==="book"){
-    const p=S.players.find(p=>p.id===S.selected);
-    if(!p){ toast("Erst einen Namen antippen"); return; }
+  else if(act==="book" && isAdmin()){
     const it=S.items.find(x=>x.id===id); if(!it) return;
-    const ok = await safe(()=>store.addEntry(p,it), `${it.icon||"🍺"} ${it.name} für ${p.name} · ${fmt(it.price)}`);
+    const sel=[...S.asel].filter(pid=>S.players.some(p=>p.id===pid));
+    if(!sel.length){ toast("Erst Deckel oder eine Seite auswählen"); return; }
+    const rid=uid(), rno=nextRoundNo(), ts=Date.now();
+    const docs=sel.map(pid=>({pid,item:it.name,icon:it.icon||"",price:+it.price,ts,rid,rno,mode:"each"}));
+    await safe(()=>store.addEntries(docs), `${it.icon||"🍺"} ${it.name} auf ${sel.length} Deckel · ${fmt(sel.length*it.price)}`);
+  }
+  else if(act==="book"){
+    const p=S.players.find(p=>p.id===S.solo);
+    if(!p){ toast("Erst deinen Deckel anlegen"); return; }
+    const it=S.items.find(x=>x.id===id); if(!it) return;
+    const ok = await safe(()=>store.addEntry(p,it), `${it.icon||"🍺"} ${it.name} · ${fmt(it.price)}`);
     if(ok){ const d=document.getElementById("d_"+p.id); if(d){ d.classList.remove("bump"); void d.offsetWidth; d.classList.add("bump"); } }
   }
-  else if(act==="openAdd"){ S.adding=true; render(); setTimeout(()=>$("#newName")?.focus(),0); }
-  else if(act==="cancelAdd"){ S.adding=false; render(); }
-  else if(act==="logout"){ S.authed=false; try{sessionStorage.removeItem("kd_auth");}catch(e){} render(); }
+  else if(act==="pickList"){ S.picking=!S.picking; render(); }
+  else if(act==="pick"){ const p=S.players.find(p=>p.id===id); if(!p) return;
+    modal(`<h3>Bist du ${esc(p.name)}?</h3><p>Dann zeigt dieses Handy ab jetzt den Deckel von <b>${esc(p.name)}</b>, und deine Getränke landen dort.</p><div class="row"><button class="btn ghost" data-act="close">Nein</button><button class="btn" data-act="pickGo" data-id="${esc(id)}">Ja, das bin ich</button></div>`); }
+  else if(act==="pickGo"){ closeModal(); setSolo(id); S.picking=false; render(); window.scrollTo(0,0); }
+  else if(act==="soloExit"){
+    modal(`<h3>Anderen Deckel wählen?</h3><p>Dein Deckel bleibt mit allen Strichen gespeichert. Du kannst ihn jederzeit über „Ich habe schon einen Deckel“ wiederfinden.</p><div class="row"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn" data-act="soloExitGo">Ja, wechseln</button></div>`); }
+  else if(act==="soloExitGo"){ closeModal(); setSolo(null); S.picking=true; render(); window.scrollTo(0,0); }
+  else if(act==="logout"){ S.authed=false; try{sessionStorage.removeItem("kd_auth");}catch(e){} goFront(); toast("Backend gesperrt"); }
+  else if(act==="goFront"){ goFront(); }
   else if(act==="minus"){ await safe(()=>store.delEntry(id),"Strich entfernt"); }
   else if(act==="delPlayer"){
     const p=S.players.find(p=>p.id===id); if(!p) return;
     modal(`<h3>${esc(p.name)} löschen?</h3><p>Der Name und alle seine Striche (${fmt(totalsFor(id).sum)}) werden entfernt.</p><div class="row"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn red" data-act="delPlayerGo" data-id="${esc(id)}">Löschen</button></div>`);
   }
-  else if(act==="delPlayerGo"){ closeModal(); if(S.selected===id) S.selected=null; await safe(()=>store.delPlayer(id),"Name gelöscht"); }
+  else if(act==="delPlayerGo"){ closeModal(); S.asel.delete(id); await safe(()=>store.delPlayer(id),"Name gelöscht"); }
   else if(act==="paid"){ await safe(()=>store.setPaid(id, Math.round(totalsFor(id).sum*100)/100),"Als bezahlt markiert"); }
   else if(act==="unpaid"){ await safe(()=>store.setPaid(id,0),"Zahlung zurückgenommen"); }
   else if(act==="close"){ closeModal(); }
@@ -616,7 +723,7 @@ document.addEventListener("click", async e=>{
       <label class="chk"><input type="checkbox" id="alsoNames"> Auch alle Namen löschen</label>
       <div class="row"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn red" data-act="resetGo">Ja, alles auf Null</button></div>`);
   }
-  else if(act==="resetGo"){ const also=$("#alsoNames")?.checked; closeModal(); S.selected=also?null:S.selected; await safe(()=>store.reset(also),"Alles auf Null gesetzt 🎳"); }
+  else if(act==="resetGo"){ const also=$("#alsoNames")?.checked; closeModal(); if(also) S.asel=new Set(); await safe(()=>store.reset(also),"Alles auf Null gesetzt 🎳"); }
 });
 
 document.addEventListener("input", e=>{
@@ -627,18 +734,25 @@ document.addEventListener("input", e=>{
 
 document.addEventListener("submit", async e=>{
   e.preventDefault();
-  if(e.target.id==="addForm"){
+  if(e.target.id==="createForm"){
     const name=$("#newName").value.trim().replace(/\s+/g," ");
-    if(!name) return;
-    if(S.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){ toast(`${name} steht schon drauf`); return; }
-    const ok = await safe(()=>store.addPlayer(name), `${name} ist dabei 🎳`);
-    if(ok){ S.adding=false; render(); }
+    if(!name){ $("#newName").focus(); return; }
+    const ex=S.players.find(p=>p.name.toLowerCase()===name.toLowerCase());
+    if(ex){ modal(`<h3>„${esc(ex.name)}“ gibt es schon</h3><p>Ist das dein Deckel? Sonst nimm bitte einen anderen Namen, z. B. mit Nachnamen-Initial.</p><div class="row"><button class="btn ghost" data-act="close">Anderer Name</button><button class="btn" data-act="pickGo" data-id="${esc(ex.id)}">Ja, das bin ich</button></div>`); return; }
+    let newId=null;
+    const ok = await safe(async()=>{ newId = await store.addPlayer(name); }, `Willkommen, ${name} 🎳`);
+    if(ok && newId){ setSolo(newId); render(); window.scrollTo(0,0); }
   }
   if(e.target.id==="gateForm"){
     if($("#pw").value.trim()===PASSWORD){ S.authed=true; try{sessionStorage.setItem("kd_auth","1");}catch(e){} render(); }
     else { $("#pwErr").textContent="Falsches Passwort"; }
   }
 });
+function goFront(){
+  try{ history.pushState(null, "", location.pathname + location.search); }catch(e){ location.hash=""; }
+  closeModal(); render(); window.scrollTo(0,0);
+}
+window.addEventListener("popstate", ()=>{ render(); });
 window.addEventListener("hashchange", ()=>{ window.scrollTo(0,0); render(); });
 
 /* ---------- Firebase-Anbindung ---------- */
