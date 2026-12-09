@@ -413,6 +413,10 @@ const store = {
     if(db){ await inChunks(ids, id=>db.doc("entries/"+id).delete()); await db.doc("players/"+pid).delete(); }
     else { S.entries=S.entries.filter(e=>e.pid!==pid); S.players=S.players.filter(p=>p.id!==pid); saveLocal(); }
   },
+  async rename(pid, name){
+    if(db) await db.doc("players/"+pid).update({name});
+    else { const p=S.players.find(p=>p.id===pid); if(p) p.name=name; saveLocal(); }
+  },
   async setPaid(pid, paid){
     if(db) await db.doc("players/"+pid).update({paid});
     else { const p=S.players.find(p=>p.id===pid); if(p) p.paid=paid; saveLocal(); }
@@ -593,7 +597,7 @@ function adminHTML(){
     const t = totalsFor(p.id), paid=+p.paid||0, open=Math.max(0,t.sum-paid);
     const rows = t.groups.map(gr=>`<div class="prow"><span class="g">${esc(gr.icon)} ${esc(gr.item)} <span style="color:var(--muted)">à ${fmt(gr.price)}</span></span><span class="c">${gr.n}× · ${fmt(gr.n*gr.price)}</span><button class="mini del" title="Einen Strich entfernen" data-act="minus" data-id="${esc(gr.ids[0].id)}">−</button></div>`).join("")
                || `<div class="hint">Keine Striche.</div>`;
-    return `<div class="pcard"><div class="hd"><b>${esc(p.name)}</b><button class="btn ghost sm" data-act="delPlayer" data-id="${esc(p.id)}">Name löschen</button></div>
+    return `<div class="pcard"><div class="hd"><b>${esc(p.name)}</b><span style="display:flex;gap:6px"><button class="btn ghost sm" data-act="renameAsk" data-id="${esc(p.id)}">✎ Umbenennen</button><button class="btn ghost sm" data-act="delPlayer" data-id="${esc(p.id)}">Löschen</button></span></div>
       ${rows}<div class="ptot"><span>Summe</span><span>${fmt(t.sum)}</span></div>
       <div class="pay">${t.sum>0&&open<0.005?`✅ bezahlt`:paid>0?`bezahlt ${fmt(paid)} · offen ${fmt(open)}`:`noch nichts bezahlt`}
         <span style="flex:1"></span>
@@ -699,6 +703,11 @@ document.addEventListener("click", async e=>{
   else if(act==="soloExitGo"){ closeModal(); setSolo(null); S.picking=true; render(); window.scrollTo(0,0); }
   else if(act==="logout"){ S.authed=false; try{sessionStorage.removeItem("kd_auth");}catch(e){} goFront(); toast("Backend gesperrt"); }
   else if(act==="goFront"){ goFront(); }
+  else if(act==="renameAsk"){ const p=S.players.find(p=>p.id===id); if(!p) return;
+    modal(`<h3>Deckel umbenennen</h3><form id="renameForm" data-id="${esc(id)}" style="display:flex;flex-direction:column;gap:10px">
+      <input class="field" id="renameIn" maxlength="30" value="${esc(p.name)}" autocomplete="off">
+      <div class="row" style="margin-top:6px"><button class="btn ghost" type="button" data-act="close">Abbrechen</button><button class="btn" type="submit">Speichern</button></div></form>`);
+    setTimeout(()=>{ const el=$("#renameIn"); if(el){ el.focus(); el.select(); } },50); }
   else if(act==="minus"){ await safe(()=>store.delEntry(id),"Strich entfernt"); }
   else if(act==="delPlayer"){
     const p=S.players.find(p=>p.id===id); if(!p) return;
@@ -734,6 +743,14 @@ document.addEventListener("input", e=>{
 
 document.addEventListener("submit", async e=>{
   e.preventDefault();
+  if(e.target.id==="renameForm"){
+    const pid=e.target.dataset.id, name=$("#renameIn").value.trim().replace(/\s+/g," ");
+    const p=S.players.find(p=>p.id===pid); if(!p||!name) return;
+    if(name===p.name){ closeModal(); return; }
+    if(S.players.some(x=>x.id!==pid && x.name.toLowerCase()===name.toLowerCase())){ toast(`„${name}“ gibt es schon`); return; }
+    closeModal(); await safe(()=>store.rename(pid,name), `Umbenannt in ${name}`);
+    return;
+  }
   if(e.target.id==="createForm"){
     const name=$("#newName").value.trim().replace(/\s+/g," ");
     if(!name){ $("#newName").focus(); return; }
