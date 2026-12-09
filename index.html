@@ -309,6 +309,14 @@ body.kronen .qb.on{background:var(--kblue);color:#fff}
 .splitRow{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:10px 12px;font-size:15px;text-align:left}
 .splitRow .cut{color:#c8333a;font-size:13px;font-weight:600;white-space:nowrap}
 .dlg{max-height:90vh;overflow:auto}
+
+.pwrap{position:relative}
+.pwrap .field{width:100%}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:8px}
+.eye.on{color:var(--brass)}
+.eye.on svg{opacity:1}
+.eye:not(.on)::after{content:"";position:absolute;width:24px;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:1px}
+body.kronen .eye.on{color:var(--kblue)}
 @media (max-width:560px){
   .cfg{grid-template-columns:44px 1fr 78px;}
   .cfg .ord{grid-column:1/-1;justify-content:flex-end}
@@ -587,7 +595,7 @@ function gateHTML(){
   return `<div class="gate">
     <div class="kicker">Nur für den Wirt</div><h1>Back<span>end</span></h1>
     <div class="sub">Hier werden Striche korrigiert, Buttons gepflegt und der Abend auf Null gesetzt.</div>
-    <form id="gateForm"><input class="field" id="pw" type="password" placeholder="Passwort" autocomplete="off"><div class="err" id="pwErr"></div>
+    <form id="gateForm"><div class="pwrap"><input class="field" style="padding-right:48px" id="pw" type="password" placeholder="Passwort" autocomplete="off"><button type="button" class="eye" data-act="togglePw" aria-label="Passwort anzeigen" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="err" id="pwErr"></div>
     <button class="btn" type="submit">Öffnen</button><button class="btn ghost" type="button" data-act="goFront">Zurück zu meinem Deckel</button></form></div>`;
 }
 
@@ -703,6 +711,8 @@ document.addEventListener("click", async e=>{
   else if(act==="soloExitGo"){ closeModal(); setSolo(null); S.picking=true; render(); window.scrollTo(0,0); }
   else if(act==="logout"){ S.authed=false; try{sessionStorage.removeItem("kd_auth");}catch(e){} goFront(); toast("Backend gesperrt"); }
   else if(act==="goFront"){ goFront(); }
+  else if(act==="togglePw"){ const el=$("#pw"); if(!el) return; const show=el.type==="password"; el.type=show?"text":"password";
+    b.setAttribute("aria-pressed", show?"true":"false"); b.setAttribute("aria-label", show?"Passwort verbergen":"Passwort anzeigen"); b.classList.toggle("on",show); el.focus(); }
   else if(act==="renameAsk"){ const p=S.players.find(p=>p.id===id); if(!p) return;
     modal(`<h3>Deckel umbenennen</h3><form id="renameForm" data-id="${esc(id)}" style="display:flex;flex-direction:column;gap:10px">
       <input class="field" id="renameIn" maxlength="30" value="${esc(p.name)}" autocomplete="off">
